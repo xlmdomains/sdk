@@ -1,0 +1,68 @@
+XLM Domains
+Copyright 2026 Adam Buzzard (XLM Domains)
+
+This product includes software developed by XLM Domains
+(https://xlm.domains).
+
+Licensed under the Apache License, Version 2.0 (the "License").
+See LICENSE for the full license text.
+
+========================================================================
+TRADEMARKS & ATTRIBUTION
+========================================================================
+No trademark rights are granted under Apache-2.0 Section 6. See
+TRADEMARK.md for brand usage rules covering XLM Domains(TM),
+Pay with .xlm(TM), Sign in with .xlm(TM), and XLD.
+
+Stellar is a registered trademark of the Stellar Development Foundation.
+XLM Domains is built on Stellar and is not affiliated with, sponsored by,
+or endorsed by the Stellar Development Foundation.
+
+========================================================================
+LEGAL, REGULATORY & NON-CUSTODIAL NOTICES
+========================================================================
+See https://xlm.domains/terms and https://xlm.domains/privacy for the
+current Terms of Service and Privacy Policy governing hosted interfaces.
+
+1. Non-Custodial Software Only
+   XLM Domains publishes non-custodial open-source software, developer
+   libraries, and static web interfaces. It is NOT a bank, custodian,
+   depository institution, escrow agent, money transmitter, broker-dealer,
+   investment adviser, card issuer, BIN sponsor, or PCI-DSS payment
+   processor.
+
+2. XLD Vault Receipt Classification
+   XLD is a proportional protocol vault receipt token backed by USTRY.
+   It is NOT a security, bank deposit, stablecoin, or FDIC/SIPC-insured
+   product. Yield is variable and not guaranteed. On-chain acceptable-use
+   policy enforcement on .xlm domain NFTs does not seize, freeze, or
+   impair XLD tokens held independently in a user's wallet.
+
+3. Stateless Airlocks (No Uptime SLA)
+   Hosted interfaces at https://xlm.domains, https://auth.xlm.domains,
+   https://pay.xlm.domains, and https://id.xlm.domains, as well as
+   embeddable widgets, are provided strictly "AS IS" and "AS AVAILABLE"
+   with zero uptime SLA and zero custody of private keys, passkeys,
+   biometric templates, or customer PII.
+
+4. Compute Cycles, Money Market & Delegated Agent Risks
+   Assets converted into decentralized compute cycles are permanently
+   consumed and non-refundable; runway estimates are projections only.
+   Cross-margin borrow positions with Health Factor (HF) < 1.00 are
+   subject to automatic third-party liquidation. Users remain
+   responsible for transactions signed by authorized delegated session
+   keys until revoked on-chain, and public blockchain records are
+   immutable.
+
+5. Bring-Your-Own-Key (BYOK) Card Adapter Boundary
+   @xlmdomains/card-adapter is client-side/self-hosted BYOK integration
+   software. Deployers are solely responsible for KYB/KYC, licensing,
+   and PCI-DSS v4.0 compliance with their chosen third-party card issuer.
+
+6. Regulation S & Derivatives Restrictions
+   Publishing this software is not an offer, solicitation, or brokerage
+   of securities or derivatives. Tokenized U.S. equities functionality
+   is restricted strictly to eligible non-U.S. persons offshore under
+   Regulation S (17 CFR Section 230.901). Leveraged perpetual
+   derivatives interfaces are restricted for U.S. persons under the
+   U.S. Commodity Exchange Act / CFTC rules.

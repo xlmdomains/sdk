@@ -1,0 +1,66 @@
+{
+  "name": "@xlmdomains/checkout",
+  "version": "0.1.0-beta.14",
+  "description": "Stateless omnichain Pay with .xlm client, drop-in UI kit, Soroban-RPC CAP-0067/x402 v2 & @stellar/mpp verifier, Zero-PII discovery, IC canister health telemetry, async reconciler, middleware, and local dev Airlock (`pay.xlm.domains`).",
+  "type": "module",
+  "sideEffects": false,
+  "license": "Apache-2.0",
+  "author": "XLM Domains",
+  "files": [
+    "src/",
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./client": {
+      "types": "./src/client.d.ts",
+      "default": "./src/client.js"
+    },
+    "./ui": {
+      "types": "./src/ui.d.ts",
+      "default": "./src/ui.js"
+    },
+    "./server": {
+      "types": "./src/server.d.ts",
+      "default": "./src/server.js"
+    },
+    "./middleware": {
+      "types": "./src/middleware.d.ts",
+      "default": "./src/middleware.js"
+    },
+    "./reconciler": {
+      "types": "./src/reconciler.d.ts",
+      "default": "./src/reconciler.js"
+    },
+    "./discovery": {
+      "types": "./src/discovery.d.ts",
+      "default": "./src/discovery.js"
+    },
+    "./telemetry": {
+      "types": "./src/telemetry.d.ts",
+      "default": "./src/telemetry.js"
+    },
+    "./shared": {
+      "types": "./src/shared.d.ts",
+      "default": "./src/shared.js"
+    },
+    "./testing": {
+      "types": "./src/testing.d.ts",
+      "default": "./src/testing.js"
+    }
+  },
+  "bin": {
+    "xlm-pay": "./bin/xlm-pay-dev.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0"
+  }
+}

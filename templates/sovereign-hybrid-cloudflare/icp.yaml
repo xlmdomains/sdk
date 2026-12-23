@@ -1,0 +1,25 @@
+# Modern DFINITY icp-cli project configuration (replaces legacy dfx.json).
+# Storefront static assets live on a non-custodial ICP Certified Asset Canister.
+# Private Web2 secrets, webhooks, PII, and /admin routes stay in ./worker/.
+
+name: sovereign-hybrid-storefront
+
+canisters:
+  - name: frontend
+    recipe:
+      type: "@dfinity/asset-canister@v2.2.0"
+      configuration:
+        dir: dist
+        build:
+          - npm ci
+          - npm run build
+
+environments:
+  - name: local
+    network: local
+    canisters:
+      - frontend
+  - name: ic
+    network: ic
+    canisters:
+      - frontend

@@ -1,0 +1,24 @@
+{
+  "name": "@xlmdomains/agent-sdk",
+  "version": "1.0.0",
+  "description": "Universal SDK for Autonomous AI Agents operating on Stellar & Soroban with XLM Domains C-Addresses",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "ai-agents",
+    "xlm-domains",
+    "account-abstraction",
+    "x402",
+    "mcp"
+  ],
+  "author": "XLM Domains",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "xlmdomains-sdk-workspace",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "XLM Domains public Apache-2.0 SDK, auth, checkout, agent, and wallet-kit workspace",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present"
+  }
+}

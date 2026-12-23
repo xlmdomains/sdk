@@ -1,0 +1,30 @@
+{
+  "name": "@xlmdomains/sdk",
+  "version": "1.0.1",
+  "description": "SDK for XLM Domains: Aquarius routing, registration, deposits, and renewals.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --format=esm --platform=browser --minify --outfile=dist/sdk.js",
+    "test:live": "node tests/test.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0"
+  },
+  "author": "XLM Domains",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "peerDependencies": {
+    "@sodax/sdk": "^2.4.0",
+    "@sodax/types": "^2.4.0"
+  },
+  "overrides": {
+    "proxy-addr": "^2.0.8",
+    "protobufjs": "^7.6.6",
+    "websocket-driver": "^0.7.5",
+    "axios": "^1.21.0",
+    "follow-redirects": "^1.16.2"
+  }
+}

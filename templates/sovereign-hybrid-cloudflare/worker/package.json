@@ -1,0 +1,16 @@
+{
+  "name": "sovereign-hybrid-merchant-worker",
+  "version": "1.0.7",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/index.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@xlmdomains/auth": "https://xlm.domains/pkg/xlmdomains-auth-0.1.0-beta.7.tgz",
+    "@xlmdomains/checkout": "https://xlm.domains/pkg/xlmdomains-checkout-0.1.0-beta.14.tgz"
+  }
+}

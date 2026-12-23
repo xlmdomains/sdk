@@ -1,0 +1,25 @@
+{
+  "name": "@xlmdomains/wallet-kit",
+  "version": "0.1.0",
+  "author": "XLM Domains",
+  "license": "Apache-2.0",
+  "description": "Shared modular wallet discovery (EIP-6963 + SEP-0060 dual-event), official brand icons, and crisp pluggable picker UI for xlm.domains, auth.xlm.domains, and pay.xlm.domains.",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./discovery": "./src/discovery.js",
+    "./icons": "./src/icons.js",
+    "./modal": "./src/modal.js",
+    "./passkey-ceremony": "./src/passkey-ceremony.js",
+    "./ui.css": "./src/ui.css"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

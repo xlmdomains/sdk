@@ -1,0 +1,46 @@
+name: Deploy Static Storefront to ICP Asset Canister
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: icp-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install & Build Public Static Bundle
+        run: |
+          npm ci
+          npm run build
+          # Defense-in-depth: never sync edge-gated console/ops HTML (or custom console pages) to the public asset canister
+          rm -f dist/console.html dist/*/console.html dist/ops.html dist/*/ops.html
+
+      - name: Install icp-cli & ic-wasm
+        run: npm install -g @icp-sdk/icp-cli @icp-sdk/ic-wasm
+
+      - name: Import Least-Privilege CI Identity (Prepare + Commit Only) & Sync
+        env:
+          ICP_CI_PEM_B64: ${{ secrets.ICP_CI_PEM_B64 }}
+        run: |
+          umask 077
+          printf '%s' "$ICP_CI_PEM_B64" | base64 -d > /tmp/ci-deploy.pem
+          icp identity import ci-deploy --from-pem /tmp/ci-deploy.pem --storage plaintext
+          icp identity default ci-deploy
+          icp sync frontend -e ic
+
+      - name: Scrub Ephemeral CI Key
+        if: always()
+        run: rm -f /tmp/ci-deploy.pem

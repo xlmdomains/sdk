@@ -1,0 +1,119 @@
+type HttpHeaderPair = (text, text);
+
+type GatewayHttpRequest = record {
+  method : text;
+  url : text;
+  headers : vec HttpHeaderPair;
+  body : blob;
+};
+
+type GatewayHttpResponse = record {
+  status_code : nat16;
+  headers : vec HttpHeaderPair;
+  body : blob;
+  upgrade : opt bool;
+};
+
+type InitArgs = record {
+  default_rate_limit_per_min : opt nat32;
+};
+
+type ProxyConfig = record {
+  default_rate_limit_per_min : nat32;
+  default_cache_ttl_secs : nat64;
+};
+
+type SecretSummary = record {
+  name : text;
+  masked_preview : text;
+  updated_at_ns : nat64;
+};
+
+type UpsertUpstreamInput = record {
+  id : text;
+  base_url : text;
+  secret_name : opt text;
+  secret_header_name : opt text;
+  secret_header_prefix : opt text;
+  max_response_bytes : opt nat64;
+  replicated : opt bool;
+  cache_ttl_secs : opt nat64;
+  allow_public : bool;
+};
+
+type UpstreamRule = record {
+  id : text;
+  base_url : text;
+  secret_name : opt text;
+  secret_header_name : opt text;
+  secret_header_prefix : opt text;
+  max_response_bytes : nat64;
+  replicated : bool;
+  cache_ttl_secs : nat64;
+  allow_public : bool;
+};
+
+type ProxyCallMethod = variant {
+  GET;
+  POST;
+  HEAD;
+};
+
+type ProxyCallRequest = record {
+  upstream_id : text;
+  path_and_query : text;
+  method : ProxyCallMethod;
+  extra_headers : vec HttpHeaderPair;
+  body : opt blob;
+};
+
+type ProxyCallResponse = record {
+  status : nat16;
+  headers : vec HttpHeaderPair;
+  body : blob;
+  cached : bool;
+};
+
+type HttpOutcallHeader = record {
+  name : text;
+  value : text;
+};
+
+type HttpOutcallResult = record {
+  status : nat;
+  headers : vec HttpOutcallHeader;
+  body : blob;
+};
+
+type TransformArgs = record {
+  response : HttpOutcallResult;
+  context : blob;
+};
+
+type TextResult = variant { Ok : text; Err : text };
+type BoolResult = variant { Ok : bool; Err : text };
+type Nat64Result = variant { Ok : nat64; Err : text };
+type SecretResult = variant { Ok : SecretSummary; Err : text };
+type SecretListResult = variant { Ok : vec SecretSummary; Err : text };
+type UpstreamResult = variant { Ok : UpstreamRule; Err : text };
+type ProxyResult = variant { Ok : ProxyCallResponse; Err : text };
+
+service : (opt InitArgs) -> {
+  get_config : () -> (ProxyConfig) query;
+  update_config : (ProxyConfig) -> (variant { Ok : ProxyConfig; Err : text });
+
+  set_secret : (text, text) -> (SecretResult);
+  delete_secret : (text) -> (BoolResult);
+  list_secrets : () -> (SecretListResult) query;
+
+  upsert_upstream : (UpsertUpstreamInput) -> (UpstreamResult);
+  remove_upstream : (text) -> (BoolResult);
+  list_upstreams : () -> (vec UpstreamRule) query;
+  clear_cache : () -> (Nat64Result);
+
+  proxy_request : (ProxyCallRequest) -> (ProxyResult);
+  transform_proxy_response : (TransformArgs) -> (HttpOutcallResult) query;
+
+  http_request : (GatewayHttpRequest) -> (GatewayHttpResponse) query;
+  http_request_update : (GatewayHttpRequest) -> (GatewayHttpResponse);
+}

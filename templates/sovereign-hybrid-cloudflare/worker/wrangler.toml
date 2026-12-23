@@ -1,0 +1,44 @@
+name = "sovereign-hybrid-storefront-worker"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[triggers]
+# Reconcile pending Bitcoin & slower cross-network SODAX intents every 2 minutes
+crons = ["*/2 * * * *"]
+
+[vars]
+# Replace with the canister ID minted via https://xlm.domains/host
+ASSET_CANISTER_ID = "<YOUR_ASSET_CANISTER_ID>"
+# Merchant primary .xlm domain used for @xlmdomains/auth & @xlmdomains/checkout verification
+MERCHANT_XLM_DOMAIN = "yourstore.xlm"
+# Canonical HTTPS storefront origin and WebAuthn Passkey RP ID (must match DNS host)
+MERCHANT_ORIGIN = "https://yourstore.com"
+PASSKEY_RP_ID = "yourstore.com"
+# Optional: pin exact Stellar G... owner address for /admin login
+# MERCHANT_PINNED_OWNER = "G..."
+# "arch-b" = same-origin proxy (Orange Cloud) to ASSET_CANISTER_ID.icp0.io
+# "arch-a" = standalone API worker (when custom domain DNS points Grey Cloud to icp1.io)
+ARCH_MODE = "arch-b"
+
+# Optional comma-separated extra path prefixes to edge-gate (alongside /admin*, /console*, /ops*)
+# PROTECTED_PATH_PREFIXES = "/portal,/ops"
+
+# Strongly consistent Cloudflare D1 / SQLite Durable Objects & R2 storage (Cloudflare Free plan)
+# Use D1 (UNIQUE atomic INSERT) or SQLite Durable Objects for auth challenges, checkout
+# replay nullifiers, and Stripe webhook idempotency — avoid Workers KV (~60s eventual consistency).
+#
+# [[d1_databases]]
+# binding = "ORDERS_DB"
+# database_name = "merchant-store-db"
+# database_id = "<YOUR_D1_DATABASE_ID>"
+#
+# [[r2_buckets]]
+# binding = "FULFILLMENT_R2"
+# bucket_name = "merchant-fulfillment-private"
+
+# Required encrypted secrets (configure via `wrangler secret put <NAME>`):
+#   ADMIN_SESSION_SECRET     (32+ random hex/base64 bytes for HttpOnly admin session cookies)
+#   CHECKOUT_SESSION_SECRET  (32+ random hex/base64 bytes for @xlmdomains/checkout HMAC session tokens)
+#   STRIPE_SECRET_KEY        (sk_live_... or sk_test_... for Stripe Checkout)
+#   STRIPE_WEBHOOK_SECRET    (whsec_... for Stripe raw-body HMAC verification)
+#   ALLOWED_ORIGINS          (optional comma-separated CORS origins for Arch A)

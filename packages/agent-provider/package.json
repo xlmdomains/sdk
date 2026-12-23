@@ -1,0 +1,23 @@
+{
+  "name": "@xlmdomains/agent-provider",
+  "version": "1.0.0",
+  "description": "SEP-0060 Browser Wallet Provider Discovery and Headless Signer for Autonomous Agents",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "sep-0060",
+    "stellar",
+    "wallet-discovery",
+    "browser-agent",
+    "puppeteer",
+    "playwright"
+  ],
+  "author": "XLM Domains",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0"
+  }
+}

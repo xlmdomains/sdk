@@ -1,0 +1,41 @@
+{
+  "name": "@xlmdomains/card-adapter",
+  "version": "0.1.0-beta.2",
+  "description": "Open-source non-custodial BYOK Web2 Card Bridge with Luhn/CVV scrubber, RFC 8785 JCS AP2 purchase mandates, single-use Buffer zeroizing RAM vault, host-only Playwright PCI iframe injector, and modular third-party issuer plugins.",
+  "type": "module",
+  "main": "./src/index.js",
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./scrubber": "./src/scrubber.js",
+    "./mandate": "./src/mandate.js",
+    "./vault": "./src/vault.js",
+    "./injector": "./src/injector.js",
+    "./plugins/stripe-issuing": "./src/plugins/stripe-issuing.js",
+    "./plugins/privacy": "./src/plugins/privacy.js",
+    "./plugins/lithic": "./src/plugins/lithic.js",
+    "./plugins/rain": "./src/plugins/rain.js",
+    "./plugins/wirex-navoka": "./src/plugins/wirex-navoka.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "byok",
+    "ai-agents",
+    "pci-hygiene",
+    "ap2-mandate",
+    "xlm-domains",
+    "card-adapter",
+    "playwright"
+  ],
+  "author": "XLM Domains",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
